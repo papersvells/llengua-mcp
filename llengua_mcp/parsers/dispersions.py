@@ -307,8 +307,9 @@ _GENERAL_INDEX_RE = re.compile(
     r"Classificació temàtica \(no literari\))\s*Índex de dispersió:\s*([\d.,]+)"
 )
 _GENERAL_ROW_RE = re.compile(r",\s*\[\s*'(?P<label>[^']+)'\s*,(?P<fields>[^\]]*)\]")
+# El tooltip és una cadena JavaScript i pot contenir cometes simples escapades.
 _GENERAL_COUNT_FIELD_RE = re.compile(
-    r"\s*(?P<value>[^,]+)\s*,\s*'[^']*'(?:\s*,.*)?\s*",
+    r"\s*(?P<value>[^,]+)\s*,\s*'(?:[^'\\]|\\.)*'(?:\s*,.*)?\s*",
     re.DOTALL,
 )
 

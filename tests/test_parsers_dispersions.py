@@ -280,6 +280,23 @@ def test_general_accepta_milers_agrupats_a_la_capcalera() -> None:
     assert data["totals_match_search"] is True
 
 
+def test_general_accepta_cometes_escapades_al_tooltip() -> None:
+    html = (FIXTURES / "dispersio_general.html").read_text(encoding="utf-8")
+    original = ", ['1832-1913', 45, 'x', llistacolorsAny['1832-1913']]"
+    row = (
+        r""",['1832-1913',45,'<span onClick="document.getElementById(\'anysTT2\')"""
+        r""".value=\'tanca\'; return false;">&times;</span><br>Total grup a la cerca: 45']"""
+    )
+    assert original in html
+    data = parse_general(html.replace(original, row, 1))
+
+    first_group = data["attributes"]["any"]["groups"][0]
+    assert first_group["query_hits"] == 45
+    assert first_group["corpus_hits"] == 13001158
+    assert data["totals_match_search"] is True
+    assert data["warnings"] == []
+
+
 @pytest.mark.parametrize(
     ("original", "malformed"),
     [
