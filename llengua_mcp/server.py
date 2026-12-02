@@ -118,6 +118,12 @@ l'avala. Omet els apartats per als quals no hi hagi dades pertinents.
   no verificat no és un zero. Si una font no respon o no tracta el cas, no li
   atribueixis cap criteri. Separa l'evidència de la teva recomanació.
 
+Quan ja sàpigues que necessites diverses consultes independents, llança-les
+en paral·lel en el mateix torn. Per exemple, si cal contrastar una accepció
+del DIEC amb l'ús escrit al CTILC, consulta les dues fonts alhora. Si una
+crida depèn del resultat d'una altra, espera'l: obre la fitxa d'Optimot
+quan la cerca n'hagi retornat la referència.
+
 No facis consultes addicionals, no paginis i no augmentis els límits només
 per omplir la resposta. No inventis detalls absents ni aboquis dades
 irrellevants o repetides.
