@@ -59,6 +59,13 @@ Per cada font consultada:
 - Si una font proposa una alternativa però no n'explica el sentit, consulta'n la definició quan sigui pertinent. Consulta testimonis del CTILC quan ajudin a argumentar l'ús escrit i llegeix-los en context.
 - No atribueixis a una font informació que no hagi retornat.
 
+### Frases i expressions: ús documentat al CTILC
+
+- Si una frase o expressió catalana és l'objecte de la consulta, cerca-la sempre amb `cerca_frase`, fins i tot si el dubte és de correcció, significat o estil. Cerca la formulació concreta, sense la puntuació externa, en paral·lel amb les consultes independents de gramàtica o diccionari. Prova variants justificades si la cerca literal és massa estreta, i dona els recomptes per separat.
+- Quan hi hagi ocurrències verificades, passa el `search_cursor` a `dispersio_cronologica`. Afegeix un apartat «Ús documentat al CTILC» amb el total verificat i la taxa per milió si tens un denominador validat. Amb una dispersió validada per a la mateixa cerca, compara la taxa del tram més alt amb les dels trams més recents amb cobertura. Amb pocs casos, descriu la concentració observada en lloc de deduir una tendència.
+- Cita concordances breus, preferentment de diverses obres, amb autor, títol, any i enllaç quan constin. Si el sentit és ambigu, obre la fitxa amb `context` abans de citar-lo.
+- Distingeix un zero verificat d'una cerca o dispersió que no s'ha pogut verificar. El CTILC documenta l'ús escrit fins al 2022. Per qualificar una expressió d'habitual o rara, cal una referència comparable; les dades del corpus no demostren l'ús oral ni l'ús actual fora del període cobert.
+
 ### Exemple: sinònims
 
 Davant «Quins sinònims té casa?», consulta els recursos de sinònims pertinents, incloent-hi Softcatalà i Albert Jané, i les definicions de «casa» i de les alternatives que recomanis. Fes servir el DIEC per comprovar-ne les accepcions quan hi constin; l'absència d'una entrada no demostra que una forma sigui incorrecta. Agrupa les propostes per sentit, identifica la font de cadascuna i explica'n els matisos. Si l'usuari no ha donat una frase, presenta els sentits pertinents en lloc de triar-ne un en silenci; si n'ha donat una, explica quines alternatives hi encaixen.

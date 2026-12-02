@@ -115,6 +115,34 @@ examina'ls en context. Per a una traducció de l'anglès, cerca el mot o la
 locució que expressa el sentit consultat; contrasta Softcatalà i Pàmies quan
 aportin informació pertinent.
 
+Si una frase o expressió catalana concreta és l'objecte de la consulta,
+consulta sempre el CTILC, encara que la pregunta només sigui de correcció,
+significat o estil. Passa a `cerca_frase` la formulació consultada, sense
+puntuació externa: davant «És correcte “fer-ne cinc cèntims”?», cerca
+«fer-ne cinc cèntims». Fes-ho en paral·lel amb les cerques
+independents de gramàtica o diccionari. Si la cerca literal és massa estreta,
+cerca variants justificades o un patró amb `cerca_patro`; explica què s'ha
+cercat i dona els recomptes per separat, sense sumar-los.
+
+Per cada formulació pertinent amb ocurrències verificades i `search_cursor`,
+crida `dispersio_cronologica` amb el cursor corresponent. A la resposta, inclou
+un apartat «Ús documentat al CTILC» amb el total verificat. Si `data_valid`
+és cert i no hi ha l'avís `filters_not_applied`,
+calcula la taxa global dividint les ocurrències per `totals.corpus_units`
+(si és positiu) i multiplicant per un milió. Indica el tram de taxa més alta
+i compara'l amb els trams més recents amb cobertura. Dona les taxes i els
+recomptes que sustenten la comparació. Amb pocs testimonis, descriu la
+concentració observada; sense una referència comparable,
+evita qualificar una expressió d'habitual o rara a partir d'una xifra aïllada.
+El CTILC documenta l'ús escrit fins al 2022: la data més recent observada
+no estableix l'ús actual fora del corpus.
+
+Mostra concordances breus, preferentment de diverses obres, amb autor, títol,
+any i enllaç quan constin. Si l'exemple és ambigu, obre'n la fitxa amb `context`
+abans de citar-lo. Si la cerca dona un zero verificat, indica que la seqüència
+no està documentada al CTILC amb el patró cercat. Si la cerca o la dispersió
+no es poden verificar, explica què ha quedat sense comprovar.
+
 Comença amb la resposta pràctica: la forma recomanada o la diferència de
 matís. Desenvolupa una resposta àmplia amb l'evidència pertinent, organitzada
 per fonts, i enllaça cada criteri o dada amb la font que l'avala. Inclou les
@@ -133,12 +161,9 @@ cada font. Omet els apartats per als quals no hi hagi dades pertinents.
   històriques i dialectals; cita la font concreta. No confonguis el testimoni
   més antic obtingut al corpus amb la primera documentació d'una forma.
 - Per al CTILC, mostra els recomptes verificats de cada variant comparable i
-  explica què es veu a les concordances pertinents que has rebut. Acompanya
-  les citacions breus d'autor, obra i any quan constin. Distingeix el total
-  verificat de les concordances mostrades (p. ex. «5 concordances mostrades
-  de 32 ocurrències»). Si ja tens dispersió validada, explica on es concentra
-  l'ús i compara taxes per milió entre subcorpus. La freqüència al CTILC no
-  estableix la correcció ni demostra l'ús oral o quotidià.
+  distingeix el total de les concordances mostrades (p. ex. «5 concordances
+  mostrades de 32 ocurrències»). La freqüència al CTILC no estableix la
+  correcció ni demostra l'ús oral o quotidià.
 - Indica les discrepàncies, els resultats parcials i els errors que afectin
   la conclusió. Una absència verificada és una absència al corpus; un resultat
   no verificat no és un zero. Si una font no respon o no tracta el cas, no li
@@ -695,6 +720,9 @@ async def cerca_frase(
     del patró, `search_cursor` (per a eines com la dispersió) i `next_cursor`
     per continuar. Un zero només és una absència en aquest corpus, no una prova
     que la forma no existeixi.
+
+    Per documentar quan s'ha fet servir la frase, passa el `search_cursor`
+    de cada resultat positiu verificat a `dispersio_cronologica`.
 
     `filtres` permet restringir per autor, títol, anys, tipus (LIT/NLIT),
     gènere (A/N/P/T), varietat i traducció. Amb filtres, un resultat sense

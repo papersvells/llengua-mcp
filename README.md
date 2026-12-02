@@ -181,20 +181,20 @@ perquè descarrega el paquet i prepara l'entorn.
 
 Les configuracions anteriors segueixen la versió més recent del repositori.
 Per fixar una release, afegeix el tag a l'URL de Git que segueix `--from`.
-Per exemple, per executar la **1.1.0**:
+Per exemple, per executar la **1.2.0**:
 
 ```sh
-uvx --from 'git+https://github.com/papersvells/llengua-mcp.git@v1.1.0' llengua-mcp
+uvx --from 'git+https://github.com/papersvells/llengua-mcp.git@v1.2.0' llengua-mcp
 ```
 
 En una configuració MCP existent, canvia de la mateixa manera el valor de
 `--from`. També pots descarregar el
-[wheel de la versió 1.1.0](https://github.com/papersvells/llengua-mcp/releases/download/v1.1.0/llengua_mcp-1.1.0-py3-none-any.whl)
-des de la [pàgina de la release](https://github.com/papersvells/llengua-mcp/releases/tag/v1.1.0)
+[wheel de la versió 1.2.0](https://github.com/papersvells/llengua-mcp/releases/download/v1.2.0/llengua_mcp-1.2.0-py3-none-any.whl)
+des de la [pàgina de la release](https://github.com/papersvells/llengua-mcp/releases/tag/v1.2.0)
 i instal·lar-lo amb:
 
 ```sh
-python -m pip install llengua_mcp-1.1.0-py3-none-any.whl
+python -m pip install llengua_mcp-1.2.0-py3-none-any.whl
 ```
 
 Després de la instal·lació, configura el client MCP perquè executi la comanda
