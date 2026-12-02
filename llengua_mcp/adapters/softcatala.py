@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from llengua_mcp.config import Settings
-from llengua_mcp.sinonims import LICENSE, SOURCE_URL, SinonimsIndex
+from llengua_mcp.sinonims import DICTIONARY_URL, LICENSE, SOURCE_URL, SinonimsIndex
 from llengua_mcp.text import clean_text
 
 
@@ -58,10 +58,11 @@ class SoftcatalaAdapter:
             .replace("+00:00", "Z"),
             "citation": (
                 "Diccionari de sinònims de Softcatalà (Jaume Ortolà i col·laboradors), "
-                f"llicència {LICENSE}, consulta feta el "
+                f"còpia local de les dades, llicència {LICENSE}, consulta feta el "
                 + datetime.now(UTC).strftime("%d/%m/%Y")
                 + f": {paraula}"
             ),
+            "data_source": SOURCE_URL,
             "context_note": (
                 "Els sinònims són propostes de significat. Amb context, es "
                 "prioricen les agrupacions que hi coincideixen (etiqueta de "
@@ -75,7 +76,7 @@ class SoftcatalaAdapter:
                 "Els sinònims són propostes de significat; cal comprovar que "
                 "encaixen en la frase concreta."
             ),
-            "source": SOURCE_URL,
+            "source": DICTIONARY_URL,
         }
         return payload
 

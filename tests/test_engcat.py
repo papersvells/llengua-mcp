@@ -6,8 +6,11 @@ from zipfile import ZipFile
 import pytest
 
 from llengua_mcp import fetch_engcat
+from llengua_mcp.adapters.engcat import SEARCH_URL, EngCatAdapter
+from llengua_mcp.config import Settings
 from llengua_mcp.engcat import DATA_FILE, EngCatIndex
-from llengua_mcp.errors import DataUnavailableError, InvalidQueryError
+from llengua_mcp.errors import DataUnavailableError, InvalidQueryError, UpstreamError
+from llengua_mcp.http import HttpClient
 
 XML = """\
 <root><entries>
@@ -91,6 +94,104 @@ async def test_no_matches(index, term):
     assert result["status"] == "no_matches"
     assert result["total"] == 0
     assert result["accepcions"] == []
+
+
+def woke_page() -> str:
+    articles = []
+    for lemma in ("to wake", "to wake up"):
+        for grammar, equivalent in (("intr", "despertar-se"), ("tr", "despertar")):
+            flexion = "<br><span>pass. waked, woke</span>" if lemma == "to wake" else ""
+            articles.append(
+                f'<article class="lemma"><header><h2 class="originalword">'
+                f"{lemma}<span> v {grammar}</span>{flexion}</h2></header>"
+                f"<ol><li>{equivalent}</li></ol></article>"
+            )
+    return (
+        '<div id="results"><div class="diccionari-resultat">'
+        "<h2>Resultats de la cerca per a «<strong>woke</strong>»</h2>"
+        '<div class="diccionari-engcat-panel">'
+        '<span class="titol_llengua">anglès → català</span>'
+        '<span class="engcat-num-results">(4 resultats)</span>'
+        + "".join(articles)
+        + "</div></div></div>"
+    )
+
+
+async def test_falls_back_to_softcatala_web_for_inflected_form(index, monkeypatch):
+    async def request(method, url, *, body, headers):
+        assert method == "GET"
+        assert url == f"{SEARCH_URL}woke/"
+        return woke_page(), 200, [], 0, {}
+
+    client = HttpClient(Settings.from_env())
+    monkeypatch.setattr(client, "_one_request", request)
+    try:
+        result = await EngCatAdapter(index, client).cerca("woke", limit=3)
+    finally:
+        await client.aclose()
+
+    assert result["status"] == result["web_status"] == "ok"
+    assert result["local_status"] == "no_matches"
+    assert result["source"] == f"{SEARCH_URL}woke/"
+    assert result["total"] == 4
+    assert result["returned"] == 3
+    assert result["truncated"]
+    assert [entry["lema"] for entry in result["web_results"]] == [
+        "to wake",
+        "to wake",
+        "to wake up",
+    ]
+    entry = result["web_results"][0]
+    assert "v intr pass. waked, woke" in entry["encapcalament"]
+    assert entry["accepcions"] == [{"text": "despertar-se", "ambit": None}]
+
+
+@pytest.mark.parametrize("web_response", ["verified_empty", "foreign_echo", "error"])
+async def test_web_absence_requires_verification(index, monkeypatch, web_response):
+    async def request(method, url, *, body, headers):
+        path = "/diccionari-angles-catala/eng/paraula/"
+        term = "unknown" if web_response == "verified_empty" else "another"
+        html = (
+            '<div id="results"><div class="diccionari-resultat">'
+            "No hem trobat cap resultat de cerca.</div></div>"
+            f'<input name="_wp_http_referer" value="{path}{term}/">'
+        )
+        return html, 503 if web_response == "error" else 404, [], 0, {}
+
+    client = HttpClient(Settings.from_env())
+    client.limiter.interval = 0
+    monkeypatch.setattr(client, "_one_request", request)
+    try:
+        result = await EngCatAdapter(index, client).cerca("unknown")
+        if web_response == "verified_empty":
+            with pytest.raises(UpstreamError):
+                await client.get_text(result["source"])
+    finally:
+        await client.aclose()
+
+    assert result["local_status"] == "no_matches"
+    assert result["source"] == f"{SEARCH_URL}unknown/"
+    if web_response == "verified_empty":
+        assert result["status"] == result["web_status"] == "no_matches"
+        assert result["total"] == 0
+    else:
+        assert result["status"] == "partial"
+        assert result["web_status"] == "unverified"
+        assert result["total"] is None
+
+
+async def test_local_hit_needs_no_web_request(index, monkeypatch):
+    async def request(*args, **kwargs):
+        pytest.fail("Una coincidència local no ha de consultar el web.")
+
+    client = HttpClient(Settings.from_env())
+    monkeypatch.setattr(client, "_one_request", request)
+    try:
+        result = await EngCatAdapter(index, client).cerca("bank")
+    finally:
+        await client.aclose()
+    assert result["match"] == "exact"
+    assert "web_status" not in result
 
 
 async def test_missing_and_corrupt_data_are_not_no_matches(tmp_path):

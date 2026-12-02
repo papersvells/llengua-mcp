@@ -24,6 +24,7 @@ from llengua_mcp.text import clean_text, contains_words, normalize_exact_key, no
 DATA_FILE = "sinonims.txt"
 META_FILE = "sinonims.meta.json"
 SOURCE_URL = "https://github.com/softcatala/sinonims-cat"
+DICTIONARY_URL = "https://www.softcatala.org/diccionari-de-sinonims/"
 LICENSE = "CC BY 4.0"
 
 _LINE_RE = re.compile(r"^-(?P<head>[^:]+):\s*(?P<body>.+)$")

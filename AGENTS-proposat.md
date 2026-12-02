@@ -17,7 +17,7 @@ La baixada usa una revisió fixada de les dades de Softcatalà (llicència CC BY
 Instal·la les dades locals per activar engcat_cerca:
 
 uvx --from git+https://github.com/papersvells/llengua-mcp.git@v0.4.0 llengua-mcp-fetch-engcat
-La comanda crea un índex local a partir de l'XML d'una revisió fixada. Si fas servir LLENGUA_DATA_DIR, configura el mateix directori al client MCP i a la comanda d'instal·lació. Les cerques no fan peticions de xarxa.
+La comanda crea un índex local a partir de l'XML d'una revisió fixada. Si fas servir LLENGUA_DATA_DIR, configura el mateix directori al client MCP i a la comanda d'instal·lació. Si no hi ha coincidències locals, l'eina comprova la cerca al web de Softcatalà.
 
 Per exemple, pregunta «Com en dic, de bank, si parlo de la vora d'un riu?». L'eina cerca el mot o la locució sencera; no tradueix frases ni documents.
 
@@ -61,7 +61,7 @@ Per cada font consultada:
 
 ### Exemple: sinònims
 
-Davant «Quins sinònims té casa?», consulta els recursos de sinònims pertinents, incloent-hi Softcatalà i Albert Jané, i les definicions de «casa» i de les alternatives que recomanis. Agrupa les propostes per sentit, identifica la font de cadascuna i explica'n els matisos. Si l'usuari no ha donat una frase, presenta els sentits pertinents en lloc de triar-ne un en silenci; si n'ha donat una, explica quines alternatives hi encaixen.
+Davant «Quins sinònims té casa?», consulta els recursos de sinònims pertinents, incloent-hi Softcatalà i Albert Jané, i les definicions de «casa» i de les alternatives que recomanis. Fes servir el DIEC per comprovar-ne les accepcions quan hi constin; l'absència d'una entrada no demostra que una forma sigui incorrecta. Agrupa les propostes per sentit, identifica la font de cadascuna i explica'n els matisos. Si l'usuari no ha donat una frase, presenta els sentits pertinents en lloc de triar-ne un en silenci; si n'ha donat una, explica quines alternatives hi encaixen.
 
 ## Criteris generals
 

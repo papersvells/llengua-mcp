@@ -234,6 +234,9 @@ comanda d'instal·lació.
 
 Per exemple, pregunta «Com en dic, de *bank*, si parlo de la vora d'un riu?».
 L'eina cerca el mot o la locució sencera; no tradueix frases ni documents.
+Si l'índex local no troba el terme, l'eina consulta la cerca web de Softcatalà,
+que també pot trobar formes flexionades i locucions. La resposta identifica
+els resultats web i enllaça la cerca.
 
 ## DIRELEX (opcional)
 

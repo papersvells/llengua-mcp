@@ -17,6 +17,7 @@ from llengua_mcp.adapters import (
     SoftcatalaAdapter,
 )
 from llengua_mcp.adapters.dsff import DsffAdapter
+from llengua_mcp.adapters.engcat import EngCatAdapter
 from llengua_mcp.adapters.pamies import PamiesAdapter
 from llengua_mcp.config import Settings
 from llengua_mcp.cursors import CursorStore
@@ -43,7 +44,7 @@ class App:
         self.gramatiques = GramatiquesAdapter(self.http)
         self.jane = JaneAdapter(self.http)
         self.softcatala = SoftcatalaAdapter(settings)
-        self.engcat = EngCatIndex(settings.data_dir)
+        self.engcat = EngCatAdapter(EngCatIndex(settings.data_dir), self.http)
         self.direlex = DirelexIndex(settings.data_dir)
         self.pccd = PccdAdapter(self.http)
         self.pamies = PamiesAdapter(self.http)

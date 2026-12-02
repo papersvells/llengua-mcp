@@ -75,6 +75,10 @@ autoritat diferent i no les confonguis mai:
   una locució anglesa. Fes servir el context per triar l'accepció, no per
   traduir el text sencer. Cita els equivalents i les marques de la font;
   distingeix-los de qualsevol proposta teva.
+  Si la còpia local no troba el terme, l'eina comprova la cerca al web.
+  Els resultats web poden correspondre a formes flexionades o locucions:
+  llegeix els lemes i les accepcions, i consulta altres fonts pertinents
+  si els resultats no resolen el sentit demanat.
 - Llista anglès-català de Xavier Pàmies: `pamies_cerca` retorna fragments de
   consulta puntual i, opcionalment, glossaris literaris. Distingeix els compostos
   del lema cercat, respecta el context i cita l'autor i la consulta. No la
@@ -101,9 +105,11 @@ tenint en compte l'accepció, l'època, la varietat i el registre; no atribueixi
 a una font conclusions que no hagi retornat.
 
 Per als sinònims, consulta els recursos pertinents de sinònims i les definicions
-del mot original i de les alternatives que recomanis. Separa els sentits i
-explica quines alternatives encaixen en el context i amb quin matís. Si falta
-context, presenta els sentits pertinents en lloc de triar-ne un en silenci.
+del mot original i de les alternatives que recomanis. Fes servir el DIEC per
+comprovar-ne les accepcions quan hi constin; si no hi ha entrada, no concloguis
+que la forma és incorrecta. Separa els sentits i explica quines alternatives
+encaixen en el context i amb quin matís. Si falta context, presenta els sentits
+pertinents en lloc de triar-ne un en silenci.
 Consulta el CTILC quan els testimonis escrits ajudin a argumentar l'ús, i
 examina'ls en context. Per a una traducció de l'anglès, cerca el mot o la
 locució que expressa el sentit consultat; contrasta Softcatalà i Pàmies quan
@@ -632,6 +638,11 @@ async def engcat_cerca(terme: str, limit: int = 15) -> dict[str, Any]:
     equivalents originals, marques d'ús i exemples quan consten. `limit`
     limita les accepcions (1–50), no els equivalents de cadascuna.
     No tradueix frases. Usa dades locals opcionals amb llicència CC BY 4.0.
+    Si no hi ha coincidències locals, comprova el web de Softcatalà. En aquest
+    cas `web_results` recull els lemes i les accepcions mostrats, `source`
+    enllaça la cerca i `limit` limita les entrades web. La cerca web pot trobar
+    formes flexionades o locucions: comprova que el sentit sigui el demanat.
+    Si `web_status` és `unverified`, només consta l'absència a la còpia local.
     """
     app = await get_app()
     return await _call(ENGCAT_SOURCE, app.engcat.cerca(terme, limit=limit))

@@ -186,6 +186,7 @@ class HttpClient:
         headers: dict[str, str] | None = None,
         cache_ttl: int | None = None,
         use_cache: bool = True,
+        allow_not_found: bool = False,
     ) -> HttpResult:
         if params:
             request = httpx.Request("GET", url, params=params)
@@ -197,6 +198,7 @@ class HttpClient:
             headers=headers,
             cache_ttl=cache_ttl,
             use_cache=use_cache,
+            allow_not_found=allow_not_found,
         )
 
     async def post_text(
@@ -281,6 +283,7 @@ class HttpClient:
         cache_ttl: int | None,
         use_cache: bool,
         cache_if: Callable[[HttpResult], bool] | None = None,
+        allow_not_found: bool = False,
     ) -> HttpResult:
         key = self._cache_key(method, url, body, headers)
         if use_cache and cache_if is not None:
@@ -292,7 +295,13 @@ class HttpClient:
                 if cached is not None:
                     return cached
                 result = await self._request_network(
-                    method, url, body=body, headers=headers, cache_ttl=cache_ttl, key=None
+                    method,
+                    url,
+                    body=body,
+                    headers=headers,
+                    cache_ttl=cache_ttl,
+                    key=None,
+                    allow_not_found=allow_not_found,
                 )
                 if result._cacheable and cache_if(result):
                     result._cache_token = object()
@@ -311,10 +320,22 @@ class HttpClient:
                 if cached is not None:
                     return cached
                 return await self._request_network(
-                    method, url, body=body, headers=headers, cache_ttl=cache_ttl, key=key
+                    method,
+                    url,
+                    body=body,
+                    headers=headers,
+                    cache_ttl=cache_ttl,
+                    key=key,
+                    allow_not_found=allow_not_found,
                 )
         return await self._request_network(
-            method, url, body=body, headers=headers, cache_ttl=cache_ttl, key=None
+            method,
+            url,
+            body=body,
+            headers=headers,
+            cache_ttl=cache_ttl,
+            key=None,
+            allow_not_found=allow_not_found,
         )
 
     async def _request_network(
@@ -326,6 +347,7 @@ class HttpClient:
         headers: dict[str, str] | None,
         cache_ttl: int | None,
         key: str | None,
+        allow_not_found: bool = False,
     ) -> HttpResult:
         host = urlsplit(url).netloc
         last_error: Exception | None = None
@@ -357,13 +379,13 @@ class HttpClient:
                     ),
                     source=url,
                 )
-            if status == 404:
+            if status == 404 and not allow_not_found:
                 raise UpstreamError(
                     "El recurs no existeix (HTTP 404).",
                     hint="L'URL pot haver canviat; cal revisar el protocol del servei.",
                     source=url,
                 )
-            if status >= 400:
+            if status >= 400 and status != 404:
                 raise UpstreamError(
                     f"El servei ha retornat HTTP {status}.",
                     hint="La consulta o l'accés poden haver canviat.",
@@ -376,7 +398,7 @@ class HttpClient:
                 url=url,
                 warnings=warnings,
                 bytes_received=size,
-                _cacheable=not warnings and is_cacheable(response_headers),
+                _cacheable=status < 400 and not warnings and is_cacheable(response_headers),
             )
             # No cachegem respostes amb transport incomplet.
             if key is not None and result._cacheable:

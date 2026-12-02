@@ -46,6 +46,14 @@ async def test_warm_loads_the_index_before_the_first_query(tmp_path) -> None:
     assert result["status"] == "ok"
 
 
+def test_result_links_to_dictionary_and_identifies_local_data_source(tmp_path) -> None:
+    _write_data(tmp_path)
+    result = SoftcatalaAdapter(_settings(tmp_path)).cerca("maliciós")
+
+    assert result["source"] == "https://www.softcatala.org/diccionari-de-sinonims/"
+    assert result["data_source"] == "https://github.com/softcatala/sinonims-cat"
+
+
 @pytest.mark.asyncio
 async def test_warm_is_idempotent_and_concurrent(tmp_path) -> None:
     _write_data(tmp_path)
