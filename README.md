@@ -34,6 +34,44 @@ oficial de l'IEC. Revisa sempre les fonts i els matisos de la resposta.
 | [PCCD](https://pccd.dites.cat/) | Paremiotipus, variants i fonts de dites i refranys; dades sota CC BY-NC-SA 4.0 |
 | [Conjugador de Softcatalà](https://www.softcatala.org/conjugador-de-verbs/) | Formes verbals amb marques territorials |
 
+## Eines MCP
+
+El servidor exposa **37 eines**, agrupades per tipus de consulta:
+
+| Àmbit | Eines |
+|---|---|
+| Optimot | `optimot_cerca`, `optimot_fitxa` |
+| Consultes i recursos de l'IEC | `consultes_iec`, `diec_consulta`, `jane_cerca`, `oiec_cerca`, `oiec_text`, `gramatica_cerca`, `gramatica_text` |
+| Altres diccionaris i recursos | `esadir_consulta`, `esadir_fitxa`, `bdlex_consulta`, `conjugador_consulta`, `cerca_sinonims`, `direlex_cerca`, `dsff_cerca`, `pamies_cerca`, `engcat_cerca`, `pccd_cerca`, `pccd_fitxa` |
+| Cerca i context del CTILC | `cerca`, `cerca_frase`, `cerca_patro`, `cerca_forma`, `cerca_lema`, `continuar_cerca`, `context` |
+| Anàlisi del CTILC | `collocacions`, `collocacions_forma`, `dispersio_cronologica`, `dispersio_dialectal`, `dispersio_general` |
+| Corpus i diagnòstic del CTILC | `filtres_disponibles`, `obres`, `xifres`, `etiquetes`, `salut` |
+
+Les eines de Softcatalà (`cerca_sinonims`, `engcat_cerca`) i DIRELEX
+(`direlex_cerca`) necessiten índexs locals opcionals:
+
+| Eina | Dades que cal instal·lar |
+|---|---|
+| `cerca_sinonims` | Diccionari de sinònims de Softcatalà |
+| `engcat_cerca` | Diccionari anglès-català de Softcatalà |
+| `direlex_cerca` | Diccionari DIRELEX |
+
+Sense aquestes dades, les altres eines continuen disponibles; les tres eines
+afectades indiquen que no tenen l'índex instal·lat. Consulta les seccions
+d'instal·lació més avall. Per als paràmetres, formats de resposta i limitacions
+de cada eina, consulta la [referència tècnica](docs/referencia.md).
+
+### Exemples de preguntes
+
+- «És correcte dir *tinc que anar a casa*? Quina alternativa recomanes i per
+  què?» — cerca un criteri gramatical i cita la font.
+- «Quina diferència hi ha entre *un somriure maliciós* i *un somriure de mala
+  fe*?» — contrasta el sentit i, si escau, els exemples del CTILC.
+- «Quines alternatives tinc per a *maliciós* a *un somriure maliciós*?» —
+  proposa sinònims segons el context i n'explica els matisos.
+- «Com traduiries *bank* parlant de la vora d'un riu?» — tria l'accepció
+  pertinent del diccionari anglès-català.
+
 ## Instal·lació ràpida
 
 Necessites tenir instal·lat [uv](https://docs.astral.sh/uv/getting-started/installation/) i Git.
@@ -138,6 +176,29 @@ Quan el client indiqui que Llengua està connectat, pregunta:
 Comprova que l'assistent ha fet servir les eines i cita les fonts, no només que
 ha generat una resposta. La primera execució amb `uvx` pot trigar una mica
 perquè descarrega el paquet i prepara l'entorn.
+
+## Fixar o instal·lar una versió
+
+Les configuracions anteriors segueixen la versió més recent del repositori.
+Per fixar una release, afegeix el tag a l'URL de Git que segueix `--from`.
+Per exemple, per executar la **1.0.0**:
+
+```sh
+uvx --from 'git+https://github.com/papersvells/llengua-mcp.git@v1.0.0' llengua-mcp
+```
+
+En una configuració MCP existent, canvia de la mateixa manera el valor de
+`--from`. També pots descarregar el
+[wheel de la versió 1.0.0](https://github.com/papersvells/llengua-mcp/releases/download/v1.0.0/llengua_mcp-1.0.0-py3-none-any.whl)
+des de la [pàgina de la release](https://github.com/papersvells/llengua-mcp/releases/tag/v1.0.0)
+i instal·lar-lo amb:
+
+```sh
+python -m pip install llengua_mcp-1.0.0-py3-none-any.whl
+```
+
+Després de la instal·lació, configura el client MCP perquè executi la comanda
+`llengua-mcp`. Cal Python 3.11 o posterior.
 
 ## Instruccions opcionals per a l'assistent
 
