@@ -202,8 +202,15 @@ async def test_obres_reutilitza_parser_i_conserva_paginacio(tmp_path, monkeypatc
     try:
         first = await adapter.obres(titol="vida", limit=1)
         second = await adapter.obres(titol="vida", limit=1, offset=1)
-        assert first == await baseline.obres(titol="vida", limit=1)
-        assert second == await baseline.obres(titol="vida", limit=1, offset=1)
+        expected_first = await baseline.obres(titol="vida", limit=1)
+        expected_second = await baseline.obres(titol="vida", limit=1, offset=1)
+        # La data de recuperació pot canviar de segon entre crides al CI.
+        first.pop("retrieved_at")
+        expected_first.pop("retrieved_at")
+        second.pop("retrieved_at")
+        expected_second.pop("retrieved_at")
+        assert first == expected_first
+        assert second == expected_second
         assert first["echo_verified"] is True
         assert second["next_offset"] == (None if partial else 2)
         if partial:
